@@ -306,6 +306,16 @@
         </div>
       </div>
     </section>
+
+    <!-- 底部渐变模糊效果 -->
+    <div class="gradual-blur-bottom">
+      <div
+        v-for="i in 5"
+        :key="i"
+        class="blur-layer"
+        :style="getBlurLayerStyle(i)"
+      ></div>
+    </div>
   </div>
 </template>
 
@@ -433,6 +443,40 @@ function scrollToSection(sectionId: string) {
   const element = document.getElementById(sectionId)
   if (element) {
     element.scrollIntoView({ behavior: 'smooth' })
+  }
+}
+
+/**
+ * 计算渐变模糊层的样式
+ * 
+ * @param index 层级索引 (1-5)
+ * @returns 样式对象
+ */
+function getBlurLayerStyle(index: number) {
+  const divCount = 3
+  const increment = 100 / divCount
+  const p1 = Math.round((increment * index - increment) * 10) / 10
+  const p2 = Math.round(increment * index * 10) / 10
+  const p3 = Math.round((increment * index + increment) * 10) / 10
+  const p4 = Math.round((increment * index + increment * 2) * 10) / 10
+
+  let gradient = `transparent ${p1}%, black ${p2}%`
+  if (p3 <= 100) gradient += `, black ${p3}%`
+  if (p4 <= 100) gradient += `, transparent ${p4}%`
+
+  // 使用 bezier 曲线计算模糊值
+  const progress = index / divCount
+  const bezierProgress = progress * progress * (3 - 2 * progress)
+  const blurValue = 0.0625 * (bezierProgress * divCount + 1) * 2
+
+  return {
+    position: 'absolute' as const,
+    inset: '0',
+    maskImage: `linear-gradient(to bottom, ${gradient})`,
+    WebkitMaskImage: `linear-gradient(to bottom, ${gradient})`,
+    backdropFilter: `blur(${blurValue.toFixed(3)}rem)`,
+    WebkitBackdropFilter: `blur(${blurValue.toFixed(3)}rem)`,
+    opacity: 1
   }
 }
 </script>
@@ -1627,6 +1671,25 @@ function scrollToSection(sectionId: string) {
       font-size: 14px;
       color: rgba(255, 255, 255, 0.6);
     }
+  }
+}
+
+/* ==================== Gradual Blur Bottom ==================== */
+.gradual-blur-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8rem;
+  pointer-events: none;
+  z-index: 100;
+  isolation: isolate;
+  
+  .blur-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 1;
   }
 }
 
