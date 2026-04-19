@@ -1,0 +1,60 @@
+# 模型文件
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.h5
+*.msgpack
+*.mdl
+*.msc
+*.mv
+
+# 模型目录
+VLFFD-main/CLIP/model/
+VLFFD-main/CLIP/finetuned_*/
+VLFFD-main/CLIP/*.pt
+
+# 视频数据
+VLFFD-main/archive/
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# 数据集
+VLFFD-main/data/
+VLFFD-main/data_me/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 日志和缓存
+*.log
+.cache/
+
+# Node modules
+node_modules/
+
+# 环境变量
+.env
+.env.local

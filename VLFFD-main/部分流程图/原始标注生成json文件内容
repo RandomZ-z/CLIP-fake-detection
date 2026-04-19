@@ -1,0 +1,39 @@
+RAG_results.json
+├── "004_982.mp4"          ← 第一层：视频对（Key=伪造视频名）
+│   ├── video_pair         ← 第二层：视频配对信息
+│   │   ├── fake           ← 伪造视频路径
+│   │   ├── real           ← 对应原始视频路径
+│   │   └── base_id        ← 原始视频ID
+│   └── frames_analysis    ← 第三层：帧分析结果数组[3帧]
+│       ├── [0]            ← 第1帧分析结果
+│       ├── [1]            ← 第2帧分析结果
+│       └── [2]            ← 第3帧分析结果
+├── "008_990.mp4"
+├── ...
+└── "999_960.mp4"
+
+原始标注文本组成规则
+┌─────────────────────────────────────────────────────────────────────┐
+│ description 文本结构                                                 │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│ [区域1描述] + [区域2描述] + [区域3描述] + ...                        │
+│                                                                     │
+│ 每个区域描述模板:                                                    │
+│   "This image appears to be manipulated.                             │
+│    The {region} region shows {reasons}."                            │
+│                                                                     │
+│ 可能的区域:                                                          │
+│   - face (全脸)                                                     │
+│   - eyes (眼睛)                                                     │
+│   - nose (鼻子)                                                     │
+│   - mouth (嘴巴)                                                    │
+│                                                                     │
+│ 可能的原因:                                                          │
+│   - blurry (模糊)                                                   │
+│   - has inconsistent colors (颜色不一致)                              │
+│   - exhibits unusual texture patterns (纹理异常)                      │
+│   - appears structurally distorted (结构变形)                         │
+│   - shows blending artifacts characterized by... (边界融合伪影)        │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘

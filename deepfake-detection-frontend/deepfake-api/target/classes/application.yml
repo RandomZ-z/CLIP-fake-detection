@@ -1,0 +1,58 @@
+# Spring Boot 配置文件
+# 基于CLIP的伪脸检测系统 - API网关服务
+
+server:
+  # 服务端口
+  port: 8080
+  # 编码设置
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    # 应用名称
+    name: deepfake-api
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      # 单个文件最大大小
+      max-file-size: 10MB
+      # 请求最大大小
+      max-request-size: 50MB
+      # 文件写入磁盘阈值
+      file-size-threshold: 0
+
+# 日志配置
+logging:
+  level:
+    # 根日志级别
+    root: INFO
+    # Spring Web日志
+    org.springframework.web: DEBUG
+    # 应用日志
+    com.deepfake.api: DEBUG
+  pattern:
+    # 控制台日志格式
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# 自定义配置
+deepfake:
+  # 检测服务配置
+  detection:
+    # 是否启用模拟模式（实际项目中应配置为false）
+    mock-mode: true
+    # 检测超时时间（秒）
+    timeout: 30
+    # 允许的图片格式
+    allowed-formats: jpg,jpeg,png,bmp,webp
+    # 最大图片尺寸（像素）
+    max-image-size: 4096
+  
+  # WebSocket配置
+  websocket:
+    # 心跳间隔（毫秒）
+    heartbeat-interval: 30000

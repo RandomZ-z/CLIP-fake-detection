@@ -1,0 +1,244 @@
+/**
+ * 全局样式
+ * 定义应用级别的通用样式
+ * 
+ * @author Deepfake Detection Team
+ * @version 1.0.0
+ */
+
+// ==================== 基础重置 ====================
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  height: 100%;
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: $text-primary;
+  background-color: $bg-color;
+}
+
+// ==================== 通用工具类 ====================
+
+/** 弹性布局 */
+.flex {
+  display: flex;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+/** 文本对齐 */
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/** 文本省略 */
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-ellipsis-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/** 间距 */
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.mb-10 { margin-bottom: 10px; }
+.mb-20 { margin-bottom: 20px; }
+.ml-10 { margin-left: 10px; }
+.ml-20 { margin-left: 20px; }
+.mr-10 { margin-right: 10px; }
+.mr-20 { margin-right: 20px; }
+
+.p-10 { padding: 10px; }
+.p-20 { padding: 20px; }
+
+// ==================== 页面布局 ====================
+
+.page-container {
+  padding: $page-padding;
+  min-height: calc(100vh - $header-height);
+}
+
+.page-header {
+  margin-bottom: 20px;
+  
+  h2 {
+    font-size: 20px;
+    font-weight: 500;
+    color: $text-primary;
+  }
+  
+  p {
+    margin-top: 8px;
+    font-size: $font-size-small;
+    color: $text-secondary;
+  }
+}
+
+// ==================== 卡片样式 ====================
+
+.card {
+  background: $bg-white;
+  border-radius: $card-radius;
+  box-shadow: $box-shadow-light;
+  padding: 20px;
+}
+
+// ==================== 状态标签 ====================
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 6px;
+  }
+  
+  &.status-real {
+    background-color: rgba($real-color, 0.1);
+    color: $real-color;
+    
+    &::before {
+      background-color: $real-color;
+    }
+  }
+  
+  &.status-fake {
+    background-color: rgba($fake-color, 0.1);
+    color: $fake-color;
+    
+    &::before {
+      background-color: $fake-color;
+    }
+  }
+  
+  &.status-processing {
+    background-color: rgba($processing-color, 0.1);
+    color: $processing-color;
+    
+    &::before {
+      background-color: $processing-color;
+      animation: pulse 1.5s infinite;
+    }
+  }
+  
+  &.status-pending {
+    background-color: rgba($pending-color, 0.1);
+    color: $pending-color;
+    
+    &::before {
+      background-color: $pending-color;
+    }
+  }
+}
+
+// ==================== 动画 ====================
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+// ==================== Element Plus 样式覆盖 ====================
+
+.el-button {
+  border-radius: $button-radius;
+}
+
+.el-card {
+  border-radius: $card-radius;
+  border: none;
+  box-shadow: $box-shadow-light;
+}
+
+.el-upload {
+  width: 100%;
+}
+
+.el-progress-bar__outer {
+  border-radius: 4px;
+}
+
+.el-progress-bar__inner {
+  border-radius: 4px;
+}

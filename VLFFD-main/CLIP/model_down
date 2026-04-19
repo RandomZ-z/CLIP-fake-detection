@@ -1,0 +1,12 @@
+from modelscope import snapshot_download
+
+# 指定你想要的下载路径
+custom_download_path = r'D:\Tools\Trae_workspace\VLFFD-main\CLIP\model\clip-p14-336'
+
+# 使用 cache_dir 参数指定路径
+model_dir = snapshot_download(
+    'AI-ModelScope/clip-vit-large-patch14',
+    cache_dir=custom_download_path
+)
+
+print(f"模型已下载到: {model_dir}")

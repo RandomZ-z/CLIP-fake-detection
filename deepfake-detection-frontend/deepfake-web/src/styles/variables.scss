@@ -1,0 +1,106 @@
+/**
+ * SCSS变量定义
+ * 定义全局样式变量，统一管理系统配色和尺寸
+ * 
+ * @author Deepfake Detection Team
+ * @version 1.0.0
+ */
+
+// ==================== 主题色 ====================
+
+/** 主色调 - 科技蓝 */
+$primary-color: #409eff;
+
+/** 成功色 - 绿色 */
+$success-color: #67c23a;
+
+/** 警告色 - 橙色 */
+$warning-color: #e6a23c;
+
+/** 危险色 - 红色 */
+$danger-color: #f56c6c;
+
+/** 信息色 - 灰色 */
+$info-color: #909399;
+
+// ==================== 检测状态色 ====================
+
+/** 真实人脸 - 绿色 */
+$real-color: #67c23a;
+
+/** 伪脸/伪造 - 红色 */
+$fake-color: #f56c6c;
+
+/** 检测中 - 蓝色 */
+$processing-color: #409eff;
+
+/** 待处理 - 灰色 */
+$pending-color: #909399;
+
+// ==================== 中性色 ====================
+
+/** 主文字颜色 */
+$text-primary: #303133;
+
+/** 常规文字颜色 */
+$text-regular: #606266;
+
+/** 次要文字颜色 */
+$text-secondary: #909399;
+
+/** 占位文字颜色 */
+$text-placeholder: #c0c4cc;
+
+/** 边框颜色 */
+$border-color: #dcdfe6;
+
+/** 分割线颜色 */
+$border-color-light: #e4e7ed;
+
+/** 背景色 */
+$bg-color: #f5f7fa;
+
+/** 白色背景 */
+$bg-white: #ffffff;
+
+// ==================== 尺寸 ====================
+
+/** 顶部导航高度 */
+$header-height: 60px;
+
+/** 侧边栏宽度 */
+$sidebar-width: 200px;
+
+/** 页面内边距 */
+$page-padding: 20px;
+
+/** 卡片圆角 */
+$card-radius: 8px;
+
+/** 按钮圆角 */
+$button-radius: 4px;
+
+// ==================== 字体 ====================
+
+/** 基础字体大小 */
+$font-size-base: 14px;
+
+/** 大字体 */
+$font-size-large: 16px;
+
+/** 小字体 */
+$font-size-small: 13px;
+
+/** 超大字体（用于数字展示） */
+$font-size-extra-large: 24px;
+
+// ==================== 阴影 ====================
+
+/** 基础阴影 */
+$box-shadow-base: 0 2px 4px rgba(0, 0, 0, 0.12), 0 0 6px rgba(0, 0, 0, 0.04);
+
+/** 浅色阴影 */
+$box-shadow-light: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+
+/** 深色阴影 */
+$box-shadow-dark: 0 4px 12px rgba(0, 0, 0, 0.15);
