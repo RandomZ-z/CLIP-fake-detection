@@ -95,14 +95,37 @@
               <span class="bar-dot green"></span>
             </div>
             <div class="card-content">
-              <div class="heatmap-preview">
-                <div class="heatmap-grid">
-                  <div v-for="i in 16" :key="i" 
-                       :class="['grid-cell', Math.random() > 0.5 ? 'active' : '']"
-                       :style="{ opacity: Math.random() }"></div>
+              <div class="capability-header">
+                <el-icon :size="18" color="#667eea"><Cpu /></el-icon>
+                <span class="capability-title">AI 检测能力</span>
+              </div>
+
+              <div class="capability-grid">
+                <div class="capability-item" v-for="(item, index) in detectionCapabilities" :key="index"
+                     :style="{ animationDelay: `${index * 0.1}s` }">
+                  <div class="capability-icon-wrap" :style="{ background: item.bgGradient }">
+                    <component :is="item.icon" :size="16" color="#fff" />
+                  </div>
+                  <div class="capability-info">
+                    <span class="capability-name">{{ item.name }}</span>
+                    <div class="capability-status">
+                      <span class="status-dot active"></span>
+                      <span class="status-text">已启用</span>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <span class="heatmap-label">注意力热力图分析</span>
+
+              <div class="capability-footer">
+                <div class="footer-stat">
+                  <span class="stat-number">6</span>
+                  <span class="stat-label">种检测模式</span>
+                </div>
+                <div class="footer-badge">
+                  <el-icon :size="12"><CircleCheckFilled /></el-icon>
+                  <span>全场景覆盖</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -247,7 +270,7 @@
               <div class="arch-layer output-layer">
                 <span class="layer-label">输出层</span>
                 <div class="layer-box result">
-                  <span>检测结果 + 置信度 + 热力图</span>
+                  <span>检测结果 + 置信度</span>
                 </div>
               </div>
             </div>
@@ -256,22 +279,98 @@
       </div>
     </section>
 
-    <!-- 数据统计区域 - 全宽渐变 -->
+    <!-- 数据统计区域 - CardSwap 卡片交换效果 -->
     <section class="stats-section">
       <div class="stats-glow glow-1"></div>
       <div class="stats-glow glow-2"></div>
       <div class="stats-circle-bridge"></div>
       <div class="stats-container">
-        <h2 class="stats-title">值得信赖的检测能力</h2>
-        
-        <div class="stats-grid">
-          <div class="stat-card" v-for="(stat, index) in statsData" :key="index">
-            <div class="stat-icon-wrap" :style="{ background: stat.bgColor }">
-              <component :is="stat.icon" :size="36" :color="stat.color" />
+        <div class="stats-content-wrapper">
+          <!-- 左侧文字说明 -->
+          <div class="stats-text-content">
+            <h2 class="stats-main-title">值得信赖的检测能力</h2>
+            <p class="stats-main-desc">
+              Reliable and trusted professional testing capabilities
+            </p>
+            <p class="stats-sub-desc">
+              采用先进的 CLIP 多模态模型，经过数百万样本训练，
+              具备卓越的深度伪造人脸检测能力。
+            </p>
+            <div class="stats-features-list">
+              <div class="feature-item">
+                <span class="feature-icon">🎯</span>
+                <span class="feature-text">高精度检测</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">⚡</span>
+                <span class="feature-text">快速响应</span>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">🔒</span>
+                <span class="feature-text">可靠安全</span>
+              </div>
             </div>
-            <div class="stat-number">{{ stat.value }}</div>
-            <div class="stat-label-large">{{ stat.label }}</div>
-            <p class="stat-desc">{{ stat.description }}</p>
+          </div>
+
+          <!-- 右侧卡片堆叠 -->
+          <div class="stats-cardswap-wrapper">
+            <CardSwap
+              :card-distance="40"
+              :vertical-distance="50"
+              :delay="4000"
+              :pause-on-hover="true"
+              :skew-amount="6"
+              easing="elastic"
+              :children="statsCards"
+              :width="420"
+              :height="420"
+            >
+              <template #card-0>
+                <div class="stat-card cardswap-card">
+                  <div class="card-header">
+                    <div class="stat-icon-wrap" :style="{ background: statsData[0].bgColor }">
+                      <component :is="statsData[0].icon" :size="32" :color="statsData[0].color" />
+                    </div>
+                    <span class="card-tag accuracy">Accurate 精准</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="stat-number">{{ statsData[0].value }}</div>
+                    <div class="stat-label-large">{{ statsData[0].label }}</div>
+                    <p class="stat-desc">{{ statsData[0].description }}</p>
+                  </div>
+                </div>
+              </template>
+              <template #card-1>
+                <div class="stat-card cardswap-card">
+                  <div class="card-header">
+                    <div class="stat-icon-wrap" :style="{ background: statsData[1].bgColor }">
+                      <component :is="statsData[1].icon" :size="32" :color="statsData[1].color" />
+                    </div>
+                    <span class="card-tag speed">Fast 快速</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="stat-number">{{ statsData[1].value }}</div>
+                    <div class="stat-label-large">{{ statsData[1].label }}</div>
+                    <p class="stat-desc">{{ statsData[1].description }}</p>
+                  </div>
+                </div>
+              </template>
+              <template #card-2>
+                <div class="stat-card cardswap-card">
+                  <div class="card-header">
+                    <div class="stat-icon-wrap" :style="{ background: statsData[2].bgColor }">
+                      <component :is="statsData[2].icon" :size="32" :color="statsData[2].color" />
+                    </div>
+                    <span class="card-tag reliable">Reliable 可靠</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="stat-number">{{ statsData[2].value }}</div>
+                    <div class="stat-label-large">{{ statsData[2].label }}</div>
+                    <p class="stat-desc">{{ statsData[2].description }}</p>
+                  </div>
+                </div>
+              </template>
+            </CardSwap>
           </div>
         </div>
       </div>
@@ -329,6 +428,7 @@
  */
 
 import { ref } from 'vue'
+import CardSwap from '@/components/CardSwap.vue'
 import {
   Search,
   PictureFilled,
@@ -364,11 +464,47 @@ const features = ref([
     gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
   },
   {
-    icon: View,
-    title: '可视化分析',
-    description: '提供注意力热力图和详细的分析报告，帮助用户理解模型的判断依据，增强可信度。',
-    tags: ['热力图', '详细报告'],
+    icon: Monitor,
+    title: '多场景覆盖',
+    description: '支持人脸伪造、深度伪造、换脸等多种AI生成内容的智能检测，全面保护数字安全。',
+    tags: ['6种模式', '全场景'],
     gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
+  }
+])
+
+/**
+ * AI检测能力数据 - 用于首页右侧卡片展示
+ */
+const detectionCapabilities = ref([
+  {
+    icon: PictureFilled,
+    name: '人脸伪造',
+    bgGradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+  },
+  {
+    icon: View,
+    name: '深度伪造',
+    bgGradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
+  },
+  {
+    icon: Cpu,
+    name: 'AI生成图',
+    bgGradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
+  },
+  {
+    icon: DataAnalysis,
+    name: '图像篡改',
+    bgGradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)'
+  },
+  {
+    icon: Lock,
+    name: '身份冒充',
+    bgGradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)'
+  },
+  {
+    icon: Lightning,
+    name: '表情操控',
+    bgGradient: 'linear-gradient(135deg, #30cfd0 0%, #330867 100%)'
   }
 ])
 
@@ -389,7 +525,7 @@ const processSteps = ref([
   {
     icon: View,
     title: '查看结果',
-    description: '获得详细的检测报告，包括真伪判断、置信度分数和可疑区域热力图。'
+    description: '获得详细的检测报告，包括真伪判断、置信度分数。'
   }
 ])
 
@@ -435,6 +571,15 @@ const statsData = ref([
 ])
 
 /**
+ * CardSwap 卡片配置
+ */
+const statsCards = ref([
+  { customClass: 'stat-card-swap' },
+  { customClass: 'stat-card-swap' },
+  { customClass: 'stat-card-swap' }
+])
+
+/**
  * 滚动到指定区域
  * 
  * @param sectionId 区域ID
@@ -453,7 +598,7 @@ function scrollToSection(sectionId: string) {
  * @returns 样式对象
  */
 function getBlurLayerStyle(index: number) {
-  const divCount = 3
+  const divCount = 2
   const increment = 100 / divCount
   const p1 = Math.round((increment * index - increment) * 10) / 10
   const p2 = Math.round(increment * index * 10) / 10
@@ -851,32 +996,142 @@ function getBlurLayerStyle(index: number) {
       
       &.card-right {
         animation: float-up 5s ease-in-out infinite 0.6s;
-        
-        .heatmap-preview {
-          .heatmap-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 5px;
-            margin-bottom: 14px;
-            
-            .grid-cell {
-              aspect-ratio: 1;
-              background: #f0f0f0;
-              border-radius: 6px;
-              transition: all 0.3s;
-              
-              &.active {
-                background: linear-gradient(135deg, rgba(245, 108, 108, 0.6), rgba(230, 162, 60, 0.6));
+
+        .capability-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 20px;
+          padding-bottom: 14px;
+          border-bottom: 1px solid #f0f0f0;
+
+          .capability-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.3px;
+          }
+        }
+
+        .capability-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+          margin-bottom: 18px;
+
+          .capability-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f5f7fa 100%);
+            border-radius: 10px;
+            border: 1px solid rgba(102, 126, 234, 0.08);
+            transition: all 0.3s ease;
+            animation: fade-in-up 0.5s ease backwards;
+
+            &:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 4px 14px rgba(102, 126, 234, 0.12);
+              border-color: rgba(102, 126, 234, 0.2);
+            }
+
+            .capability-icon-wrap {
+              width: 32px;
+              height: 32px;
+              border-radius: 8px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-shrink: 0;
+              box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+            }
+
+            .capability-info {
+              flex: 1;
+              min-width: 0;
+
+              .capability-name {
+                display: block;
+                font-size: 13px;
+                font-weight: 600;
+                color: #333;
+                margin-bottom: 3px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+              }
+
+              .capability-status {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+
+                .status-dot {
+                  width: 6px;
+                  height: 6px;
+                  border-radius: 50%;
+                  background: #dcdfe6;
+
+                  &.active {
+                    background: #67c23a;
+                    box-shadow: 0 0 6px rgba(103, 194, 58, 0.5);
+                    animation: pulse-dot 1.8s infinite;
+                  }
+                }
+
+                .status-text {
+                  font-size: 11px;
+                  color: #999;
+                  font-weight: 500;
+                }
               }
             }
           }
         }
-        
-        .heatmap-label {
-          font-size: 12px;
-          color: #888;
-          text-align: center;
-          display: block;
+
+        .capability-footer {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding-top: 14px;
+          border-top: 1px solid #f0f0f0;
+
+          .footer-stat {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+
+            .stat-number {
+              font-size: 24px;
+              font-weight: 800;
+              color: #667eea;
+              line-height: 1;
+            }
+
+            .stat-label {
+              font-size: 12px;
+              color: #888;
+              font-weight: 500;
+            }
+          }
+
+          .footer-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: linear-gradient(135deg, rgba(103, 194, 58, 0.08) 0%, rgba(103, 194, 58, 0.04) 100%);
+            border: 1px solid rgba(103, 194, 58, 0.2);
+            border-radius: 20px;
+            font-size: 11px;
+            color: #67c23a;
+            font-weight: 600;
+
+            .el-icon {
+              font-weight: 700;
+            }
+          }
         }
       }
     }
@@ -1468,71 +1723,178 @@ function getBlurLayerStyle(index: number) {
   
   .stats-container {
     position: relative;
-    max-width: 1200px;
+    max-width: 1300px;
     margin: 0 auto;
   }
   
-  .stats-title {
-    text-align: center;
-    font-size: clamp(32px, 4vw, 44px);
-    font-weight: 800;
-    color: #1a1a1a;
-    margin-bottom: 58px;
-    letter-spacing: -1px;
-  }
-  
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+  .stats-content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+    padding: 0 20px;
     
-    @media (max-width: 900px) {
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    @media (max-width: 1024px) {
+      flex-direction: column;
+      gap: 40px;
+    }
+  }
+
+  .stats-text-content {
+    flex: 1;
+    max-width: 520px;
+    
+    .stats-main-title {
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-bottom: 24px;
+      line-height: 1.15;
+      letter-spacing: -1px;
     }
     
-    .stat-card {
-      background: white;
-      padding: 40px 28px;
-      border-radius: 22px;
-      text-align: center;
-      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.05);
-      border: 1px solid rgba(102, 126, 234, 0.04);
-      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    .stats-main-desc {
+      font-size: 20px;
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+    
+    .stats-sub-desc {
+      font-size: 15px;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    
+    .stats-features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
       
-      &:hover {
-        transform: translateY(-10px) scale(1.02);
-        box-shadow: 0 18px 50px rgba(102, 126, 234, 0.12);
-      }
-      
-      .stat-icon-wrap {
-        width: 78px;
-        height: 78px;
-        border-radius: 22px;
+      .feature-item {
         display: flex;
         align-items: center;
-        justify-content: center;
-        margin: 0 auto 24px;
+        gap: 12px;
+        padding: 12px 18px;
+        background: rgba(102, 126, 234, 0.04);
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          background: rgba(102, 126, 234, 0.08);
+          transform: translateX(5px);
+        }
+        
+        .feature-icon {
+          font-size: 20px;
+        }
+        
+        .feature-text {
+          font-size: 15px;
+          font-weight: 600;
+          color: #444;
+        }
       }
+    }
+  }
+  
+  .stats-cardswap-wrapper {
+    flex: 0 0 420px;
+    height: 420px;
+    position: relative;
+    
+    :deep(.card-swap-container) {
+      position: relative;
+      perspective: 900px;
+      overflow: visible;
+      width: 420px;
+      height: 420px;
       
-      .stat-number {
-        font-size: 46px;
-        font-weight: 800;
-        color: #1a1a1a;
-        margin-bottom: 10px;
-        letter-spacing: -2px;
-      }
-      
-      .stat-label-large {
-        font-size: 19px;
-        font-weight: 600;
-        color: #333;
-        margin-bottom: 10px;
-      }
-      
-      .stat-desc {
-        font-size: 14px;
-        color: #999;
-        line-height: 1.55;
+      .card {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 420px;
+        height: 420px;
+        border-radius: 24px;
+        background: white;
+        padding: 32px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+        border: 1px solid rgba(102, 126, 234, 0.05);
+        transform-style: preserve-3d;
+        will-change: transform;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        cursor: pointer;
+        transition: box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        
+        &:hover {
+          box-shadow: 0 20px 60px rgba(102, 126, 234, 0.15);
+        }
+        
+        .card-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 32px;
+          
+          .stat-icon-wrap {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+          
+          .card-tag {
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: rgba(0, 0, 0, 0.04);
+            color: #666;
+            letter-spacing: 0.5px;
+            
+            &.accuracy { color: #409eff; background: rgba(64, 158, 255, 0.08); }
+            &.speed { color: #67c23a; background: rgba(103, 194, 58, 0.08); }
+            &.reliable { color: #e6a23c; background: rgba(230, 162, 60, 0.08); }
+          }
+        }
+        
+        .card-body {
+          text-align: center;
+          margin-top: 32px;
+          padding-bottom: 24px;
+          padding-top: 16px;
+          
+          .stat-number {
+            font-size: 56px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 14px;
+            letter-spacing: -2px;
+            line-height: 1;
+          }
+          
+          .stat-label-large {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 14px;
+          }
+          
+          .stat-desc {
+            font-size: 14px;
+            color: #888;
+            line-height: 1.5;
+          }
+        }
       }
     }
   }

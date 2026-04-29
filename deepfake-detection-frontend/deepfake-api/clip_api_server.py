@@ -17,6 +17,7 @@ import threading
 from datetime import datetime
 from io import BytesIO
 
+import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -182,6 +183,90 @@ def load_model():
     print(f"[API] 文本提示策略已启用: {len(TextPromptStrategy.REAL_PROMPTS)} 真实 + {len(TextPromptStrategy.FAKE_PROMPTS)} 伪造")
 
 
+def generate_attention_heatmap(image, model, processor, device):
+    """生成注意力热力图
+    
+    使用输入梯度显著图（Input Gradient Saliency Map）生成模型关注区域的可视化。
+    通过计算输出对输入图像的梯度，得到每个像素对分类结果的影响程度。
+    这种方法对Vision Transformer更加稳定可靠。
+    
+    Args:
+        image: PIL Image对象
+        model: CLIP视觉分类模型
+        processor: CLIP图像处理器
+        device: 计算设备
+        
+    Returns:
+        str: 热力图的Base64编码字符串
+    """
+    from matplotlib import cm
+    
+    # 准备输入，需要梯度
+    pixel_values = processor(images=[image], return_tensors="pt")["pixel_values"]
+    pixel_values = pixel_values.to(device)
+    pixel_values.requires_grad_(True)
+    
+    # 前向传播
+    vision_outputs = model.clip.vision_model(pixel_values=pixel_values)
+    image_features = vision_outputs.pooler_output
+    image_features = model.clip.visual_projection(image_features)
+    image_features = F.normalize(image_features, dim=-1)
+    
+    # 获取分类器输出
+    logits = model.vision_classifier(image_features)
+    probs = F.softmax(logits, dim=-1)
+    
+    # 获取预测类别
+    predicted_class = torch.argmax(probs, dim=1).item()
+    target_score = probs[0][predicted_class]
+    
+    # 反向传播计算输入梯度
+    model.zero_grad()
+    target_score.backward()
+    
+    # 获取输入图像的梯度 [1, 3, H, W]
+    input_grads = pixel_values.grad  # [1, 3, 224, 224]
+    
+    # 计算梯度的绝对值并取通道平均，得到显著图
+    saliency_map = input_grads.abs().mean(dim=1)  # [1, 224, 224]
+    saliency_map = saliency_map.squeeze(0).detach().cpu().numpy()  # [224, 224]
+    
+    # 应用高斯平滑（可选，使热力图更平滑）
+    from scipy.ndimage import gaussian_filter
+    saliency_map = gaussian_filter(saliency_map, sigma=3)
+    
+    # 归一化到[0, 1]
+    saliency_map = (saliency_map - saliency_map.min()) / (saliency_map.max() - saliency_map.min() + 1e-8)
+    
+    # 调整热力图到原始图像尺寸
+    from scipy.ndimage import zoom
+    saliency_map = zoom(saliency_map, 
+                       (image.height / saliency_map.shape[0], image.width / saliency_map.shape[1]), 
+                       order=1)
+    
+    # 再次归一化（缩放后可能改变范围）
+    saliency_map = (saliency_map - saliency_map.min()) / (saliency_map.max() - saliency_map.min() + 1e-8)
+    
+    # 应用颜色映射（jet colormap）
+    colormap = cm.get_cmap('jet')
+    colored_heatmap = colormap(saliency_map)
+    
+    # 转换为RGB
+    heatmap_rgb = (colored_heatmap[:, :, :3] * 255).astype(np.uint8)
+    heatmap_image = Image.fromarray(heatmap_rgb)
+    
+    # 叠加到原始图像上（alpha混合）
+    original_resized = image.resize(heatmap_image.size)
+    blended = Image.blend(original_resized, heatmap_image, alpha=0.5)
+    
+    # 转换为Base64
+    buffered = BytesIO()
+    blended.save(buffered, format="PNG")
+    heatmap_base64 = base64.b64encode(buffered.getvalue()).decode("utf-8")
+    
+    return heatmap_base64
+
+
 def detect_with_clip(image):
     """使用纯视觉 CLIP 模型 + 多提示文本引导进行检测
     
@@ -333,9 +418,32 @@ def run_detection_task(task_id):
         result = detect_with_clip(image)
         processing_time = int((time.time() - start_time) * 1000)
 
+        print(f"[API] 检测完成，开始生成热力图...")
+        
+        # 生成注意力热力图
+        try:
+            heatmap_start = time.time()
+            print(f"[API] 调用 generate_attention_heatmap 函数...")
+            heatmap_base64 = generate_attention_heatmap(image, model, processor, device)
+            heatmap_time = int((time.time() - heatmap_start) * 1000)
+            print(f"[API] 热力图生成成功! 耗时: {heatmap_time}ms, 数据长度: {len(heatmap_base64) if heatmap_base64 else 0}")
+        except Exception as e:
+            import traceback
+            print(f"[API] 热力图生成失败: {str(e)}")
+            print(f"[API] 错误详情: {traceback.format_exc()}")
+            heatmap_base64 = None
+
         task.update(result)
         task["status"] = "COMPLETED"
         task["processingTime"] = processing_time
+        
+        # 添加热力图数据
+        if heatmap_base64:
+            task["heatmapBase64"] = heatmap_base64
+        
+        # 确保原始图片数据存在
+        if not task.get("originalImageBase64"):
+            task["originalImageBase64"] = image_base64
 
         print(f"[API] 任务完成: {task_id}, 结果: {'伪脸' if result['isFake'] else '真实'}, "
               f"置信度: {result['confidence']:.4f}")
@@ -447,7 +555,9 @@ def get_result(task_id):
         "status": task.get("status"),
         "detectTime": task.get("detectTime"),
         "processingTime": task.get("processingTime"),
-        "hasImage": bool(task.get("originalImageBase64"))
+        "hasImage": bool(task.get("originalImageBase64")),
+        "heatmapBase64": task.get("heatmapBase64"),
+        "originalImageBase64": task.get("originalImageBase64")
     }
 
     return jsonify({"code": 200, "message": "success", "data": response_data})

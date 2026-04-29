@@ -18,8 +18,6 @@ export interface DetectRequest {
   fileName?: string
   /** 检测模型类型 */
   modelType?: string
-  /** 是否返回热力图 */
-  returnHeatmap?: boolean
 }
 
 /**
@@ -34,8 +32,6 @@ export interface DetectResponse {
   confidence?: number
   /** 检测结果描述 */
   resultMessage?: string
-  /** 热力图Base64数据 */
-  heatmapBase64?: string
   /** 原始图片Base64 */
   originalImageBase64?: string
   /** 检测状态 */

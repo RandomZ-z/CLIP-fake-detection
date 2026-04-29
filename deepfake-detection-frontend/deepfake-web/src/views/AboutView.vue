@@ -189,7 +189,7 @@ const features = ref([
   },
   {
     title: '可视化展示',
-    description: '提供热力图展示，直观呈现模型关注的可疑区域',
+    description: '提供置信度展示，直观呈现模型推测的准确度',
     type: 'danger',
     icon: View
   }
@@ -219,7 +219,7 @@ const advantages = ref([
   },
   {
     title: '可解释性',
-    description: '提供注意力热力图，帮助理解模型的决策依据',
+    description: '提供置信度值，体现模型预测准确度',
     icon: View,
     color: '#f56c6c'
   },

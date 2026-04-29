@@ -6,11 +6,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 伪脸检测服务
@@ -142,12 +137,7 @@ public class DetectService {
                 task.setResultMessage(isFake ? "检测到疑似伪造人脸" : "检测到真实人脸");
                 task.setStatus("COMPLETED");
                 task.setProcessingTime(5000L);
-                
-                // 模拟热力图（实际项目中应生成真实热力图）
-                if (Boolean.TRUE.equals(request.getReturnHeatmap()) && isFake) {
-                    task.setHeatmapBase64(generateMockHeatmap());
-                }
-                
+
                 log.info("任务完成，任务ID: {}, 结果: {}, 置信度: {}", 
                         taskId, isFake ? "伪脸" : "真实", confidence);
                 
@@ -156,15 +146,5 @@ public class DetectService {
                 Thread.currentThread().interrupt();
             }
         }).start();
-    }
-
-    /**
-     * 生成模拟热力图（实际项目中应删除此方法）
-     * 
-     * @return 模拟热力图Base64
-     */
-    private String generateMockHeatmap() {
-        // 返回一个1x1像素的透明PNG图片作为占位符
-        return "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
     }
 }

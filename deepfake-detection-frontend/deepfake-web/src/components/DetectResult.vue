@@ -65,19 +65,7 @@
           <span class="label-fake">伪造</span>
         </div>
       </div>
-      
-      <!-- 热力图展示 -->
-      <div v-if="task.heatmapBase64" class="heatmap-section">
-        <h4 class="section-title">
-          <el-icon><View /></el-icon>
-          注意力热力图
-        </h4>
-        <p class="section-desc">模型关注的区域，颜色越红表示越可疑</p>
-        <div class="heatmap-container">
-          <img :src="`data:image/png;base64,${task.heatmapBase64}`" alt="热力图" />
-        </div>
-      </div>
-      
+
       <!-- 任务信息 -->
       <div class="task-info">
         <el-descriptions :column="1" border size="small">
@@ -101,13 +89,13 @@
 <script setup lang="ts">
 /**
  * 检测结果展示组件
- * 展示检测状态、结果、置信度和热力图
- * 
+ * 展示检测状态、结果和置信度
+ *
  * @author Deepfake Detection Team
  * @version 1.0.0
  */
 
-import { DataAnalysis, Loading, WarningFilled, CircleCheckFilled, CircleCloseFilled, View } from '@element-plus/icons-vue'
+import { DataAnalysis, Loading, WarningFilled, CircleCheckFilled, CircleCloseFilled } from '@element-plus/icons-vue'
 import type { DetectResponse } from '@types/detect'
 
 /**
@@ -309,42 +297,7 @@ function handleRetry() {
         }
       }
     }
-    
-    .heatmap-section {
-      margin-bottom: 24px;
-      
-      .section-title {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 16px;
-        font-weight: 500;
-        color: $text-primary;
-        margin-bottom: 4px;
-        
-        .el-icon {
-          color: $primary-color;
-        }
-      }
-      
-      .section-desc {
-        font-size: 13px;
-        color: $text-secondary;
-        margin-bottom: 12px;
-      }
-      
-      .heatmap-container {
-        border-radius: $card-radius;
-        overflow: hidden;
-        border: 1px solid $border-color-light;
-        
-        img {
-          width: 100%;
-          display: block;
-        }
-      }
-    }
-    
+
     .task-info {
       :deep(.el-descriptions__label) {
         width: 100px;

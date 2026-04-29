@@ -37,11 +37,6 @@ public class DetectResponseDTO {
     private String resultMessage;
 
     /**
-     * 热力图Base64数据（可选）
-     */
-    private String heatmapBase64;
-
-    /**
      * 原始图片Base64
      */
     private String originalImageBase64;
